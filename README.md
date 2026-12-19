@@ -4,6 +4,8 @@ Windows 11 utility for splitting one PC between two users on two monitors:
 one person works with keyboard/mouse on the office monitor, the other plays
 a game with an Xbox controller on the second monitor (TV).
 
+📦 **Download the latest release (.exe):** [Releases](https://github.com/semak2010-dev/DualMonitorSplitter/releases)
+
 ## Features
 
 - Fullscreen borderless UI for choosing the working mode (OFFICE / GAME).
@@ -43,6 +45,8 @@ dotnet run
 ## Описание (русский)
 
 **Dual Monitor Splitter** — утилита для Windows 11, которая позволяет одному ПК работать как два рабочих места на двух мониторах: один человек работает с клавиатурой и мышью на офисном мониторе, второй в это же время играет в игру с Xbox-контроллером на втором мониторе (телевизоре).
+
+📦 **Скачать последнюю версию (.exe):** [Раздел релизов](https://github.com/semak2010-dev/DualMonitorSplitter/releases)
 
 ### Возможности
 
