@@ -1,0 +1,21 @@
+{
+  "name": "dual-monitor-splitter",
+  "version": "1.0.0",
+  "description": "Dual monitor input splitter - office on left, gaming with joystick on right",
+  "main": "dist/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "dev": "electron . --dev"
+  },
+  "author": "Hermes Agent",
+  "license": "MIT",
+  "dependencies": {
+    "electron": "^30.0.0",
+    "electron-store": "^8.2.0",
+    "systeminformation": "^5.24.5"
+  },
+  "devDependencies": {
+    "electron-builder": "^24.13.3"
+  }
+}

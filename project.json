@@ -1,0 +1,30 @@
+{
+  "version": "1.0.0",
+  "name": "DualMonitorSplitter",
+  "description": "Windows 11 dual-monitor input isolation system - Office on left, Gaming with joystick on right",
+  "dependencies": {},
+  "scripts": {
+    "build": "dotnet build",
+    "run": "dotnet run",
+    "clean": "dotnet clean"
+  },
+  "platforms": [
+    {
+      "name": "DualMonitorSplitter.sln",
+      "files": [
+        "DualMonitorSplitter.csproj",
+        "Program.cs",
+        "VirtualGamepad.cs",
+        "HotkeyManager.cs",
+        "MonitorDetection.cs",
+        "InputRouter.cs"
+      ]
+    }
+  ],
+  "notes": [
+    "Uses DirectInput/VirtualHID APIs for virtual gamepad creation",
+    "Uses Windows Input Hotkeys API for keyboard routing",
+    "Uses Win32 GetCursorPos/GetWindowRect for monitor detection",
+    "Complete input isolation between office and gaming modes"
+  ]
+}

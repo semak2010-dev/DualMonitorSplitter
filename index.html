@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dual Monitor Splitter</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #1e1e1e;
+      color: #d4d4d4;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 28px;
+      color: #61dafb;
+      margin-bottom: 5px;
+    }
+
+    .status-bar {
+      background-color: #2d2d2d;
+      border-radius: 4px;
+      padding: 12px 16px;
+      font-size: 14px;
+      margin-bottom: 20px;
+      border-left: 3px solid #61dafb;
+    }
+
+    .controls {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-office {
+      background-color: #28a745;
+      color: white;
+    }
+
+    .btn-gamepad {
+      background-color: #dc3545;
+      color: white;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+
+    .btn-office:hover {
+      background-color: #218838;
+    }
+
+    .btn-gamepad:hover {
+      background-color: #c82333;
+    }
+
+    .mode-indicator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      background-color: #2d2d2d;
+      border-radius: 4px;
+    }
+
+    .mode-indicator input[type="checkbox"] {
+      width: auto;
+      cursor: pointer;
+    }
+
+    .instructions {
+      background-color: #2d2d2d;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .instructions h2 {
+      font-size: 18px;
+      color: #61dafb;
+      margin-bottom: 15px;
+    }
+
+    .hotkeys {
+      display: grid;
+      gap: 10px;
+    }
+
+    .hotkey-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 12px;
+      background-color: #3c3c3c;
+      border-radius: 4px;
+    }
+
+    .hotkey-key {
+      font-family: 'Consolas', 'Courier New', monospace;
+      background-color: #007acc;
+      color: white;
+      padding: 2px 8px;
+      border-radius: 3px;
+      font-size: 12px;
+    }
+
+    .hotkey-desc {
+      font-size: 13px;
+    }
+
+    .monitor-info {
+      display: grid;
+      gap: 10px;
+    }
+
+    .monitor-item {
+      padding: 12px 16px;
+      background-color: #3c3c3c;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    .mode-active {
+      border-left: 3px solid #61dafb;
+      background-color: #2a5f7a !important;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 30px;
+      color: #888;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Dual Monitor Splitter</h1>
+    
+    <div class="status-bar" id="status">
+      Loading...
+    </div>
+
+    <div class="controls">
+      <button class="btn-office" onclick="setMode('office')">
+        🖥️ Office Mode (Left Monitor)
+      </button>
+      <button class="btn-gamepad" onclick="setMode('gamepad')">
+        🎮 Gamepad Mode (Right Monitor)
+      </button>
+    </div>
+
+    <div class="mode-indicator">
+      <input type="checkbox" id="mode-indicator" />
+      <label for="mode-indicator">Show mode indicator</label>
+    </div>
+
+    <div class="instructions">
+      <h2>📋 Controls & Hotkeys</h2>
+      
+      <div class="hotkeys">
+        <div class="hotkey-item">
+          <span class="hotkey-desc">Toggle Gamepad Mode</span>
+          <span class="hotkey-key">Ctrl + G</span>
+        </div>
+        <div class="hotkey-item">
+          <span class="hotkey-desc">Switch to Left Monitor (Office)</span>
+          <span class="hotkey-key">Alt + ←</span>
+        </div>
+        <div class="hotkey-item">
+          <span class="hotkey-desc">Switch to Right Monitor (Gaming)</span>
+          <span class="hotkey-key">Alt + →</span>
+        </div>
+        <div class="hotkey-item">
+          <span class="hotkey-desc">Exit Gamepad Mode</span>
+          <span class="hotkey-key">Esc</span>
+        </div>
+      </div>
+
+      <h2 style="margin-top: 20px;">🎮 In Gamepad Mode</h2>
+      
+      <div class="monitor-info">
+        <div class="monitor-item">
+          <strong>Keyboard:</strong> W/A/S/D mapped to analog sticks, Arrow keys to buttons
+        </div>
+        <div class="monitor-item">
+          <strong>Mouse:</strong> Clicks routed to gamepad buttons, movement to analog sticks
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      Windows 11 • Input Isolation System
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
