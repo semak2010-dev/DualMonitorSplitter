@@ -5,3 +5,5 @@ obj/
 nul
 .vs/
 publish/
+
+!docs/screenshots/*.png
